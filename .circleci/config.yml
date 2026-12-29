@@ -17,17 +17,17 @@ version: 2
       command: npm run coverage
       
 jobs:
-  test_node_8:
+  test_node_22:
     docker:
-    - image: circleci/node:8
+    - image: cimg/node:22.13
     <<: *steps
-  test_node_10:
+  test_node_24:
     docker:
-    - image: circleci/node:10
+    - image: cimg/node:24.0
     <<: *steps
   release:
     docker:
-    - image: circleci/node:10
+    - image: cimg/node:22.13
     steps:
     - checkout
     - run: npm install
@@ -37,9 +37,9 @@ workflows:
   version: 2
   test_and_release:
     jobs:
-    - test_node_8
-    - test_node_10
+    - test_node_22
+    - test_node_24
     - release:
         requires:
-        - test_node_8
-        - test_node_10
+        - test_node_22
+        - test_node_24
