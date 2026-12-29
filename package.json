@@ -7,17 +7,16 @@
     "url": "https://github.com/oleg-koval/language-grammar-api"
   },
   "issues": "https://github.com/oleg-koval/language-grammar-api/issues",
-  "description": "API wrapper for LanguageTool (grammar check) API based as plugin for Trembita.js",
+  "description": "API wrapper for LanguageTool (grammar check) API built on ky",
   "main": "lib/index",
   "scripts": {
-    "test": "jest --config jest.config.js",
+    "test": "jest --config jest.config.js && node --test test/http.test.js",
     "lint": "eslint --print-config . | eslint-config-prettier-check && eslint .",
     "coverage": "codecov",
     "semantic-release": "semantic-release"
   },
   "keywords": [
     "api wrapper",
-    "trembita plugin",
     "grammar api",
     "check grammar",
     "grammar",
@@ -28,7 +27,7 @@
   "author": "Oleg Koval <kvl.olg@gmail.com>",
   "license": "ISC",
   "engines": {
-    "node": ">=8.0.0 <11.0.0"
+    "node": ">=22.13.0"
   },
   "devDependencies": {
     "codecov": "3.7.1",
@@ -44,6 +43,6 @@
     "semantic-release": "17.2.3"
   },
   "dependencies": {
-    "trembita": "^1.0.5"
+    "ky": "^2.3.0"
   }
 }
