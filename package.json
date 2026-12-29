@@ -10,7 +10,7 @@
   "description": "API wrapper for LanguageTool (grammar check) API based as plugin for Trembita.js",
   "main": "lib/index",
   "scripts": {
-    "test": "jest --config jest.config.js",
+    "test": "jest --config jest.config.js && node --test test/http.test.js",
     "lint": "eslint --print-config . | eslint-config-prettier-check && eslint .",
     "coverage": "codecov",
     "semantic-release": "semantic-release"
